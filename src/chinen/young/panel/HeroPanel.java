@@ -15,27 +15,27 @@ import chinen.young.rect.CreateRect;
 
 public class HeroPanel extends JPanel 
 {
-	//¶¨Òå±³¾°Í¼Æ¬
-	private BufferedImage background;//±³¾°Í¼Æ¬
-	private BufferedImage hero;//ÈËÎïÍ¼Æ¬
-	private boolean start;//¿ªÊ¼
-	private boolean end;//½áÊø
-	private boolean drawline;//ÅÐ¶ÏÊÇ·ñÔÚ»­Ïß×´Ì¬
-	private boolean revoleline;//ÅÐ¶ÏÊÇ·ñÔÚÐý×ªÏß×´Ì¬
-	private boolean herorun;//ÅÐ¶ÏÈËÎïÊÇ·ñÒÆ¶¯
-	private boolean bk;//ÅÐ¶Ï±³¾°ÊÇ·ñÒÆ¶¯
-	private static final int height=474;//Ê¼ÖÕÔÚ´ËÏßÉÏ
-	private int length;//±ê¼Ç»­ÏßµÄ³¤¶È
-	private int width;//±ê¼ÇÏßÐý×ªÊ±µÄx×ø±ê
-	private int h;//±ê¼ÇÏßÐý×ªÊ±µÄy×ø±ê
-	private int heropoint;//ÈËÎïÎ»ÖÃ
-	private int drop;//ÈËÎïÏÂ½µ
-	private int score;//·ÖÊý
-	private int herowidth;//ÓÃÓÚ±ê¼ÇÈËÎï´óÐ¡
+	//å®šä¹‰èƒŒæ™¯å›¾ç‰‡
+	private BufferedImage background;//èƒŒæ™¯å›¾ç‰‡
+	private BufferedImage hero;//äººç‰©å›¾ç‰‡
+	private boolean start;//å¼€å§‹
+	private boolean end;//ç»“æŸ
+	private boolean drawline;//åˆ¤æ–­æ˜¯å¦åœ¨ç”»çº¿çŠ¶æ€
+	private boolean revoleline;//åˆ¤æ–­æ˜¯å¦åœ¨æ—‹è½¬çº¿çŠ¶æ€
+	private boolean herorun;//åˆ¤æ–­äººç‰©æ˜¯å¦ç§»åŠ¨
+	private boolean bk;//åˆ¤æ–­èƒŒæ™¯æ˜¯å¦ç§»åŠ¨
+	private static final int height=474;//å§‹ç»ˆåœ¨æ­¤çº¿ä¸Š
+	private int length;//æ ‡è®°ç”»çº¿çš„é•¿åº¦
+	private int width;//æ ‡è®°çº¿æ—‹è½¬æ—¶çš„xåæ ‡
+	private int h;//æ ‡è®°çº¿æ—‹è½¬æ—¶çš„yåæ ‡
+	private int heropoint;//äººç‰©ä½ç½®
+	private int drop;//äººç‰©ä¸‹é™
+	private int score;//åˆ†æ•°
+	private int herowidth;//ç”¨äºŽæ ‡è®°äººç‰©å¤§å°
 	private int heroheight;
-	private int[] firstRect;//ÓÎÏ·½çÃæÉÏµÄµÚÒ»¸ö¾ØÐÎ
-	private int[] nextRect;//ÓÎÏ·½çÃæÉÏµÄµÚ¶þ¸ö¾ØÐÎ
-	private Thread t;//Ïß³Ì±äÁ¿ ¿ØÖÆÓÎÏ·
+	private int[] firstRect;//æ¸¸æˆç•Œé¢ä¸Šçš„ç¬¬ä¸€ä¸ªçŸ©å½¢
+	private int[] nextRect;//æ¸¸æˆç•Œé¢ä¸Šçš„ç¬¬äºŒä¸ªçŸ©å½¢
+	private Thread t;//çº¿ç¨‹å˜é‡ æŽ§åˆ¶æ¸¸æˆ
 	public HeroPanel()
 	{
 		try 
@@ -71,45 +71,45 @@ public class HeroPanel extends JPanel
 	{
 		super.paint(g);
 		
-		g.drawImage(background, 0, 0, null);//»­±³¾°Í¼
-		Font font=new Font("¿¬Ìå",Font.BOLD,30);
+		g.drawImage(background, 0, 0, null);//ç”»èƒŒæ™¯å›¾
+		Font font=new Font("æ¥·ä½“",Font.BOLD,30);
 		g.setFont(font);
 		
-		if(!start&&!end)//ÓÎÏ·»¹Ã»ÓÐ¿ªÊ¼
+		if(!start&&!end)//æ¸¸æˆè¿˜æ²¡æœ‰å¼€å§‹
 		{
-			//»­¿ªÊ¼½çÃæ
-			g.drawString("Strat Game", 140,300);
+			//ç”»å¼€å§‹ç•Œé¢
+			g.drawString("Start Game", 140,300);
 		}
 		
-		if(start&& !bk)//ÓÎÏ·¿ªÊ¼ÁËµ«ÊÇÃ»ÓÐÒÆ¶¯±³¾°
+		if(start&& !bk)//æ¸¸æˆå¼€å§‹äº†ä½†æ˜¯æ²¡æœ‰ç§»åŠ¨èƒŒæ™¯
 		{
 			g.fillRect(firstRect[0], height, firstRect[1]-firstRect[0], 200);
 			g.fillRect(nextRect[0], height, nextRect[1]-nextRect[0], 200);
 			g.drawString("Score:"+score, 150, 70);
 		}
 		
-		if(!herorun&&start)//³õÊ¼»¯ÈËÎïÎ»ÖÃ±£³Ö²»±ä
+		if(!herorun&&start)//åˆå§‹åŒ–äººç‰©ä½ç½®ä¿æŒä¸å˜
 		{
 			g.drawImage(hero, heropoint-herowidth, height-heroheight, null);
 		}
 		
-		if(drawline)//»­Ïß(Ôö³¤)
+		if(drawline)//ç”»çº¿(å¢žé•¿)
 		{
 			g.drawLine(80, height, 80, height-length);
 		}
 		
-		if(revoleline)//»­Ïß(Ðý×ª)
+		if(revoleline)//ç”»çº¿(æ—‹è½¬)
 		{
 			g.drawLine(80, height, 80+width, height-h);
 		}
 		
-		if(herorun)//ÈËÎïÒÆ¶¯
+		if(herorun)//äººç‰©ç§»åŠ¨
 		{
 			g.drawLine(80, height, 80+length, height);
 			g.drawImage(hero, heropoint-herowidth, height-heroheight, null);
 		}
 		
-		if(bk)//±³¾°ÒÆ¶¯£¨°üÀ¨¾ØÐÎ ÏßÌõ ·ÖÊý£©
+		if(bk)//èƒŒæ™¯ç§»åŠ¨ï¼ˆåŒ…æ‹¬çŸ©å½¢ çº¿æ¡ åˆ†æ•°ï¼‰
 		{
 			g.fillRect(firstRect[0], height, firstRect[1]-firstRect[0], 200);
 			g.fillRect(nextRect[0], height, nextRect[1]-nextRect[0], 200);
@@ -121,29 +121,29 @@ public class HeroPanel extends JPanel
 		{
 			g.fillRect(firstRect[0], height, firstRect[1]-firstRect[0], 200);
 			g.fillRect(nextRect[0], height, nextRect[1]-nextRect[0], 200);
-			g.drawString("·ÖÊý:"+score, 150, 70);
+			g.drawString("åˆ†æ•°:"+score, 150, 70);
 			g.drawString("Game Over", 140, 300);
 			g.drawImage(hero, heropoint-herowidth, height-heroheight+20*drop++, null);
 			g.drawLine(80, height, 80+width, height+h);
 		}
 		
 	}
-	//Êó±ê¼àÌý
+	//é¼ æ ‡ç›‘å¬
 	class MyMouseListener extends MouseAdapter
 	{
-		@Override//Êó±ê°´ÏÂ
+		@Override//é¼ æ ‡æŒ‰ä¸‹
 		public void mousePressed(MouseEvent e)
 		{
 			if(start)
 			{
 				drawline=true;
-				t=new Thread(new extendLine());//´´½¨Ò»¸öÏß³ÌÓÃÓÚÔö³¤¹÷×Ó
+				t=new Thread(new extendLine());//åˆ›å»ºä¸€ä¸ªçº¿ç¨‹ç”¨äºŽå¢žé•¿æ£å­
 				t.start();
 			}
 		}
 
 		
-		@Override//Êó±êÊÍ·Å
+		@Override//é¼ æ ‡é‡Šæ”¾
 		public void mouseReleased(MouseEvent e)
 		{
 			if(start)
@@ -164,7 +164,7 @@ public class HeroPanel extends JPanel
 		}
 		
 	}
-	//Ôö³¤¹÷×Ó
+	//å¢žé•¿æ£å­
 	class extendLine implements Runnable
 	{
 		public void run()
@@ -186,7 +186,7 @@ public class HeroPanel extends JPanel
 		}
 		
 	}
-	//Ðý×ª¹÷×Ó
+	//æ—‹è½¬æ£å­
 	class revoleLine implements Runnable
 	{
 		public void run()
@@ -213,18 +213,18 @@ public class HeroPanel extends JPanel
 		}
 		
 	}
-	//ÈËÎïÒÆ¶¯
+	//äººç‰©ç§»åŠ¨
 	class heroRun implements Runnable
 	{
 		public void run() 
 		{
-			int p=length+80;//±ê¼Ç¹÷×ÓËùÔÚµÄ×ø±ê
+			int p=length+80;//æ ‡è®°æ£å­æ‰€åœ¨çš„åæ ‡
 			int l=p;
 			if(p>=nextRect[0]&&p<=nextRect[1])
 			{
-				l=nextRect[1];//Èç¹û¹÷×ÓÖÕµãÔÚµÚ¶þ¸ö¾ØÐÎÇøÓòÄÚ£¬ÔòÐ¡ÈËÅÜµ½µÚ¶þ¸ö¾ØÐÎµÄ±ßÉÏ
+				l=nextRect[1];//å¦‚æžœæ£å­ç»ˆç‚¹åœ¨ç¬¬äºŒä¸ªçŸ©å½¢åŒºåŸŸå†…ï¼Œåˆ™å°äººè·‘åˆ°ç¬¬äºŒä¸ªçŸ©å½¢çš„è¾¹ä¸Š
 			}
-			//¸ù¾ÝÌõ¼þ½øÐÐÒÆ¶¯
+			//æ ¹æ®æ¡ä»¶è¿›è¡Œç§»åŠ¨
 			while(heropoint<=l)
 			{
 				
@@ -239,28 +239,28 @@ public class HeroPanel extends JPanel
 					ex.printStackTrace();
 				}
 			}
-			//ÒÆ¶¯Íê³ÉÖ®ºóÅÐ¶ÏÓÎÏ·ÊÇ·ñ½áÊø²¢½«Êý¾Ý¹éÁã
+			//ç§»åŠ¨å®Œæˆä¹‹åŽåˆ¤æ–­æ¸¸æˆæ˜¯å¦ç»“æŸå¹¶å°†æ•°æ®å½’é›¶
 			herorun=false;
-			//ÅÐ¶Ï
-			if(l==nextRect[1])//ÓÎÏ·³É¹¦
+			//åˆ¤æ–­
+			if(l==nextRect[1])//æ¸¸æˆæˆåŠŸ
 			{
-				//ÒÆ¶¯±³¾°
+				//ç§»åŠ¨èƒŒæ™¯
 				t=new Thread(new moveBk());
 				bk=true;
-				score++;//·ÖÊý+1
+				score++;//åˆ†æ•°+1
 				t.start();
 			}
-			else//ÓÎÏ·Ê§°Ü
+			else//æ¸¸æˆå¤±è´¥
 			{
 				start=false;
 				end=true;
-				//¿ªÆôÊ§°Ü¶¯Ì¬
+				//å¼€å¯å¤±è´¥åŠ¨æ€
 				t=new Thread(new gameOver());
 				t.start();
 			}
 		}	
 	}
-	//ÒÆ¶¯±³¾°
+	//ç§»åŠ¨èƒŒæ™¯
 	class moveBk implements Runnable
 	{
 		@Override
@@ -284,7 +284,7 @@ public class HeroPanel extends JPanel
 				}
 			}
 			bk=false;
-			//±³¾°ÒÆ¶¯Íê³ÉÖ®ºó£¬½«Êý¾ÝÖØÖÃ
+			//èƒŒæ™¯ç§»åŠ¨å®Œæˆä¹‹åŽï¼Œå°†æ•°æ®é‡ç½®
 			firstRect=nextRect;
 			nextRect=CreateRect.createRect();
 			length=0;
@@ -295,7 +295,7 @@ public class HeroPanel extends JPanel
 		}
 		
 	}
-	//ÓÎÏ·½áÊø
+	//æ¸¸æˆç»“æŸ
 	class gameOver implements Runnable
 	{
 
@@ -318,7 +318,7 @@ public class HeroPanel extends JPanel
 					ex.printStackTrace();
 				}
 			}
-			//Êý¾ÝÇå¿Õ
+			//æ•°æ®æ¸…ç©º
 			length=0;
 			width=0;
 			h=0;

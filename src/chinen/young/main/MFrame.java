@@ -4,39 +4,40 @@ import java.awt.Image;
 import java.awt.Toolkit;
 
 import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
 
 import chinen.young.panel.HeroPanel;
 
 public class MFrame extends JFrame
 {
-	//¶¨ÒåÓÎÏ·Ãæ°å
+	//å®šä¹‰æ¸¸æˆé¢æ¿
 	private HeroPanel heropanel;
 	public MFrame()
 	{
-		heropanel = new HeroPanel();//´´½¨ÓÎÏ·Ãæ°å
+		heropanel = new HeroPanel();//åˆ›å»ºæ¸¸æˆé¢æ¿
 		
-		add(heropanel);//Ìí¼ÓÃæ°å
+		add(heropanel);//æ·»åŠ é¢æ¿
 		
-		setTitle("¹â¹÷Ó¢ĞÛ");//ÉèÖÃ±êÌâ
+		setTitle("å…‰æ£è‹±é›„");//è®¾ç½®æ ‡é¢˜
 		
-		setSize(432,674);//ÉèÖÃ´óĞ¡
+		setSize(432,674);//è®¾ç½®å¤§å°
 		
-		setLocationRelativeTo(null);//ÉèÖÃÎ»ÖÃ(¾ÓÖĞ)
+		setLocationRelativeTo(null);//è®¾ç½®ä½ç½®(å±…ä¸­)
 		
-		setResizable(false);//ÉèÖÃ²»ÔÊĞí¸Ä±ä´°Ìå´óĞ¡
+		setResizable(false);//è®¾ç½®ä¸å…è®¸æ”¹å˜çª—ä½“å¤§å°
 		
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);//ÉèÖÃ¹Ø±Õ´°¿ÚÊ±ÍË³ö³ÌĞò
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);//è®¾ç½®å…³é—­çª—å£æ—¶é€€å‡ºç¨‹åº
 		
-		//¸ü¸ÄÏµÍ³Í¼±ê
+		//æ›´æ”¹ç³»ç»Ÿå›¾æ ‡
 		Toolkit tk=Toolkit.getDefaultToolkit();
 		Image img=tk.createImage("res/Icon.jpg");
 		setIconImage(img);
 		
-		setVisible(true);//ÉèÖÃÏÔÊ¾½çÃæ
+		setVisible(true);//è®¾ç½®æ˜¾ç¤ºç•Œé¢
 	}
 	public static void main(String[] args) 
 	{
-		new MFrame();
+		SwingUtilities.invokeLater(MFrame::new);
 	}
 
 }
